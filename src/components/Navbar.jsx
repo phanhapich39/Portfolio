@@ -1,26 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom"; // Add this import
+import { Link, useLocation } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
 
 const Navbar = () => {
   const [active, setActive] = useState("Home");
-  const [dark, setDark] = useState(false);
-  const location = useLocation(); // Get current route
+  const { darkMode, toggleDarkMode } = useTheme();
+  const location = useLocation();
 
-  // Initialize theme from localStorage
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      setDark(savedTheme === 'dark');
-    }
-  }, []);
-
-  // Handle theme changes
-  useEffect(() => {
-    document.body.className = dark ? "bg-dark text-light" : "bg-light";
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
-  }, [dark]);
-
-  // Update active link based on current route
   useEffect(() => {
     const path = location.pathname;
     if (path === '/' || path === '/home') setActive('Home');
@@ -35,15 +21,16 @@ const Navbar = () => {
   return (
     <nav
       className={`navbar navbar-expand-lg fixed-top ${
-        dark ? "navbar-dark bg-dark" : "navbar-light bg-white"
+        darkMode ? "navbar-dark bg-dark" : "navbar-light bg-white"
       }`}
       style={{
-        boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
-        transition: "background-color 0.3s ease",
+        boxShadow: darkMode 
+          ? "0 2px 10px rgba(0,0,0,0.3)" 
+          : "0 2px 10px rgba(0,0,0,0.08)",
+        transition: "background-color 0.3s ease, box-shadow 0.3s ease",
       }}
     >
       <div className="container py-2">
-        {/* Logo - Link to home */}
         <Link className="navbar-brand d-flex align-items-center fw-bold" to="/">
           <span
             className="d-flex align-items-center justify-content-center text-white me-2"
@@ -56,10 +43,9 @@ const Navbar = () => {
           >
             P
           </span>
-          Portfolio
+          <span style={{ color: darkMode ? "#fff" : "#000" }}>Portfolio</span>
         </Link>
 
-        {/* Toggle Button for Mobile */}
         <button
           className="navbar-toggler"
           type="button"
@@ -72,7 +58,6 @@ const Navbar = () => {
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        {/* Navigation Menu */}
         <div className="collapse navbar-collapse" id="portfolioNav">
           <ul className="navbar-nav mx-auto gap-lg-4 text-center">
             {menu.map((item) => (
@@ -83,14 +68,13 @@ const Navbar = () => {
                     active === item ? "active" : ""
                   }`}
                   style={{
-                    color: active === item ? "#ff00fb" : dark ? "#fff" : "#000",
+                    color: active === item ? "#ff00fb" : darkMode ? "#fff" : "#000",
                     borderBottom: active === item ? "2px solid #ff00fb" : "none",
                     paddingBottom: "0.5rem",
                     transition: "color 0.3s ease, border-bottom 0.3s ease",
                   }}
                   onClick={() => {
                     setActive(item);
-                    // Close mobile menu after clicking
                     const navbarCollapse = document.getElementById('portfolioNav');
                     if (navbarCollapse.classList.contains('show')) {
                       navbarCollapse.classList.remove('show');
@@ -103,7 +87,6 @@ const Navbar = () => {
             ))}
           </ul>
 
-          {/* Right Buttons */}
           <div className="d-flex align-items-center gap-3">
             <button
               className="btn btn-sm"
@@ -114,14 +97,15 @@ const Navbar = () => {
                 width: "40px",
                 height: "40px",
                 fontSize: "1.2rem",
-                backgroundColor: dark ? "#333" : "#f0f0f0",
-                color: dark ? "#ff0" : "#333",
+                backgroundColor: darkMode ? "#333" : "#f0f0f0",
+                color: darkMode ? "#ff0" : "#333",
                 transition: "all 0.3s ease",
+                cursor: "pointer",
               }}
-              onClick={() => setDark(!dark)}
-              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+              onClick={toggleDarkMode}
+              aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
             >
-              {dark ? "☀️" : "🌙"}
+              {darkMode ? "☀️" : "🌙"}
             </button>
 
             <Link
@@ -148,7 +132,6 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Smooth Scroll Styles */}
       <style>
         {`
           html {
@@ -165,7 +148,7 @@ const Navbar = () => {
           }
 
           ::-webkit-scrollbar-track {
-            background: ${dark ? '#333' : '#f1f1f1'};
+            background: ${darkMode ? '#333' : '#f1f1f1'};
           }
 
           ::-webkit-scrollbar-thumb {

@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import logoTogi from "../images/logo-togi.jpg";
+import { useTheme } from "../context/ThemeContext";
 
 const HeroSection = () => {
   const [typedText, setTypedText] = useState("");
   const [textIndex, setTextIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
+  const { darkMode } = useTheme();
   
   const roles = [
     "Full Stack Developer",
@@ -13,7 +16,6 @@ const HeroSection = () => {
     "Problem Solver"
   ];
 
-  // Typing animation effect
   useEffect(() => {
     const currentRole = roles[textIndex % roles.length];
     let timeout;
@@ -38,7 +40,6 @@ const HeroSection = () => {
     return () => clearTimeout(timeout);
   }, [typedText, isDeleting, textIndex, roles]);
 
-  // Parallax effect on mouse move
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   
   const handleMouseMove = (e) => {
@@ -55,11 +56,12 @@ const HeroSection = () => {
       style={{ 
         minHeight: "100vh", 
         overflow: "hidden",
-        background: "linear-gradient(135deg, rgba(0,200,255,0.05) 0%, rgba(255,0,251,0.05) 100%)",
+        background: darkMode 
+          ? "linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)"
+          : "linear-gradient(135deg, rgba(0,200,255,0.05) 0%, rgba(255,0,251,0.05) 100%)",
       }}
       onMouseMove={handleMouseMove}
     >
-      {/* Animated Background Elements */}
       <div className="position-absolute w-100 h-100" style={{ pointerEvents: "none" }}>
         {[...Array(5)].map((_, i) => (
           <div
@@ -81,14 +83,17 @@ const HeroSection = () => {
 
       <div className="container position-relative">
         <div className="row align-items-center min-vh-100">
-          {/* Left Content */}
-          <div className="col-lg-6 text-center text-lg-start" data-aos="fade-right">
+          <div className="col-lg-6 text-center text-lg-start">
             <span 
-              className="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3"
+              className="badge px-3 py-2 mb-3"
               style={{
                 animation: "slideInDown 0.8s ease",
                 backdropFilter: "blur(10px)",
                 border: "1px solid rgba(0,200,255,0.2)",
+                backgroundColor: darkMode ? "rgba(0,200,255,0.2)" : "rgba(0,200,255,0.1)",
+                color: darkMode ? "#fff" : "#333",
+                borderRadius: "50px",
+                display: "inline-block",
               }}
             >
               👋 Welcome to my portfolio
@@ -98,6 +103,7 @@ const HeroSection = () => {
               className="fw-bold display-4 mt-3 mb-3"
               style={{
                 animation: "slideInUp 0.8s ease 0.2s both",
+                color: darkMode ? "#fff" : "#000",
               }}
             >
               Hi, I'm{" "}
@@ -120,7 +126,7 @@ const HeroSection = () => {
                 animation: "slideInUp 0.8s ease 0.4s both",
               }}
             >
-              <h5 className="d-inline-block text-muted">
+              <h5 className="d-inline-block" style={{ color: darkMode ? "#aaa" : "#6c757d" }}>
                 I'm a{" "}
                 <span
                   style={{
@@ -136,18 +142,18 @@ const HeroSection = () => {
             </div>
 
             <p 
-              className="text-muted mb-4" 
+              className="mb-4" 
               style={{ 
                 maxWidth: "500px",
                 animation: "slideInUp 0.8s ease 0.6s both",
                 lineHeight: "1.8",
+                color: darkMode ? "#aaa" : "#6c757d",
               }}
             >
               I create modern, high-performance web applications focused on
               clean design, smooth user experience, and scalable architecture.
             </p>
 
-            {/* Quick Stats */}
             <div 
               className="d-flex gap-4 mb-4 justify-content-center justify-content-lg-start"
               style={{
@@ -156,15 +162,15 @@ const HeroSection = () => {
             >
               <div className="text-center">
                 <h4 className="fw-bold mb-0" style={{ color: "#00c8ff" }}>3+</h4>
-                <small className="text-muted">Years Experience</small>
+                <small style={{ color: darkMode ? "#aaa" : "#6c757d" }}>Years Experience</small>
               </div>
               <div className="text-center">
                 <h4 className="fw-bold mb-0" style={{ color: "#ff00fb" }}>20+</h4>
-                <small className="text-muted">Projects Done</small>
+                <small style={{ color: darkMode ? "#aaa" : "#6c757d" }}>Projects Done</small>
               </div>
               <div className="text-center">
                 <h4 className="fw-bold mb-0" style={{ color: "#00c8ff" }}>15+</h4>
-                <small className="text-muted">Happy Clients</small>
+                <small style={{ color: darkMode ? "#aaa" : "#6c757d" }}>Happy Clients</small>
               </div>
             </div>
 
@@ -174,8 +180,8 @@ const HeroSection = () => {
                 animation: "slideInUp 0.8s ease 1s both",
               }}
             >
-              <a
-                href="#projects"
+              <Link
+                to="/projects"
                 className="btn text-white px-4 py-2 shadow"
                 style={{
                   borderRadius: "999px",
@@ -194,28 +200,18 @@ const HeroSection = () => {
                   e.target.style.boxShadow = "none";
                 }}
               >
-                <span className="position-relative z-1">View Projects</span>
-                <div 
-                  className="position-absolute top-0 start-0 w-100 h-100"
-                  style={{
-                    background: "linear-gradient(135deg,#ff00fb,#00c8ff)",
-                    opacity: 0,
-                    transition: "opacity 0.3s ease",
-                  }}
-                  onMouseEnter={(e) => e.target.style.opacity = 1}
-                  onMouseLeave={(e) => e.target.style.opacity = 0}
-                ></div>
-              </a>
+                View Projects
+              </Link>
 
-              <a
-                href="#contact"
-                className="btn btn-outline-primary px-4 py-2"
+              <Link
+                to="/contact"
+                className="btn px-4 py-2"
                 style={{
                   borderRadius: "999px",
                   border: "2px solid",
                   borderImage: "linear-gradient(135deg, #00c8ff, #ff00fb) 1",
                   background: "transparent",
-                  color: "#333",
+                  color: darkMode ? "#fff" : "#333",
                   transition: "all 0.3s ease",
                 }}
                 onMouseEnter={(e) => {
@@ -226,17 +222,16 @@ const HeroSection = () => {
                 }}
                 onMouseLeave={(e) => {
                   e.target.style.background = "transparent";
-                  e.target.style.color = "#333";
+                  e.target.style.color = darkMode ? "#fff" : "#333";
                   e.target.style.border = "2px solid";
                   e.target.style.borderImage = "linear-gradient(135deg, #00c8ff, #ff00fb) 1";
                   e.target.style.transform = "scale(1)";
                 }}
               >
                 Contact Me
-              </a>
+              </Link>
             </div>
 
-            {/* Social Links */}
             <div 
               className="d-flex gap-2 mt-4 justify-content-center justify-content-lg-start"
               style={{
@@ -257,10 +252,10 @@ const HeroSection = () => {
                     width: "40px",
                     height: "40px",
                     borderRadius: "50%",
-                    background: "rgba(255,255,255,0.1)",
+                    background: darkMode ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.05)",
                     backdropFilter: "blur(10px)",
-                    border: "1px solid rgba(0,200,255,0.2)",
-                    color: "#333",
+                    border: darkMode ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,200,255,0.2)",
+                    color: darkMode ? "#fff" : "#333",
                     textDecoration: "none",
                     fontSize: "1.2rem",
                     transition: "all 0.3s ease",
@@ -272,8 +267,8 @@ const HeroSection = () => {
                     e.target.style.transform = "translateY(-5px)";
                   }}
                   onMouseLeave={(e) => {
-                    e.target.style.background = "rgba(255,255,255,0.1)";
-                    e.target.style.color = "#333";
+                    e.target.style.background = darkMode ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.05)";
+                    e.target.style.color = darkMode ? "#fff" : "#333";
                     e.target.style.transform = "translateY(0)";
                   }}
                 >
@@ -283,7 +278,6 @@ const HeroSection = () => {
             </div>
           </div>
 
-          {/* Right Image */}
           <div className="col-lg-6 mt-5 mt-lg-0 text-center position-relative">
             <div
               className="position-relative mx-auto"
@@ -293,7 +287,6 @@ const HeroSection = () => {
                 animation: "float 6s ease-in-out infinite",
               }}
             >
-              {/* Animated gradient border */}
               <div
                 className="position-absolute w-100 h-100 rounded-circle"
                 style={{
@@ -304,11 +297,10 @@ const HeroSection = () => {
                   boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
                 }}
               >
-                {/* Image container */}
                 <div
                   className="w-100 h-100 rounded-circle overflow-hidden"
                   style={{
-                    background: "white",
+                    background: darkMode ? "#2d2d2d" : "white",
                   }}
                 >
                   <img
@@ -325,7 +317,6 @@ const HeroSection = () => {
                 </div>
               </div>
 
-              {/* Floating elements */}
               <div
                 className="position-absolute"
                 style={{
@@ -358,7 +349,6 @@ const HeroSection = () => {
               </div>
             </div>
 
-            {/* Scroll indicator */}
             <div 
               className="position-absolute bottom-0 start-50 translate-middle-x"
               style={{
@@ -366,95 +356,51 @@ const HeroSection = () => {
                 cursor: "pointer",
               }}
               onClick={() => {
-                document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+                const aboutSection = document.getElementById('about');
+                if (aboutSection) {
+                  aboutSection.scrollIntoView({ behavior: 'smooth' });
+                }
               }}
             >
               <div className="d-flex flex-column align-items-center">
-                <small className="text-muted mb-2">Scroll Down</small>
-                <div style={{ fontSize: "1.5rem" }}>↓</div>
+                <small style={{ color: darkMode ? "#aaa" : "#6c757d" }} className="mb-2">Scroll Down</small>
+                <div style={{ color: darkMode ? "#fff" : "#333", fontSize: "1.5rem" }}>↓</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Custom CSS */}
       <style>
         {`
           @keyframes slideInDown {
-            from {
-              opacity: 0;
-              transform: translateY(-30px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
           }
-
           @keyframes slideInUp {
-            from {
-              opacity: 0;
-              transform: translateY(30px);
-            }
-            to {
-              opacity: 1;
-              transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
           }
-
           @keyframes gradientShift {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
           }
-
           @keyframes float {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-20px); }
           }
-
           @keyframes bounce {
             0%, 100% { transform: translateX(-50%) translateY(0); }
             50% { transform: translateX(-50%) translateY(10px); }
           }
-
           @keyframes blink {
             0%, 100% { border-color: transparent; }
             50% { border-color: #ff00fb; }
           }
-
-          .btn {
-            position: relative;
-            overflow: hidden;
-          }
-
-          .btn::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-          }
-
-          .btn:active::after {
-            width: 300px;
-            height: 300px;
-          }
-
           @media (max-width: 768px) {
-            .display-4 {
-              font-size: 2.5rem;
-            }
-            
-            .position-absolute.bottom-0 {
-              display: none;
-            }
+            .display-4 { font-size: 2.5rem; }
+            .position-absolute.bottom-0 { display: none; }
           }
         `}
       </style>
